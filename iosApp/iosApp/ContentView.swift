@@ -41,6 +41,7 @@ struct ContentView: View {
         .task {
             await viewModel.startObserving()
             await viewModel.startObserving2()
+            viewModel.testCall()
         }
     }
 }
@@ -78,6 +79,14 @@ class MainViewModel: ObservableObject {
                         self?.person += swiftList
                     }
                 }
+            }
+        }
+    }
+    
+    func testCall() {
+        Task {
+            for await item in repository.test() {
+                print("Item: \(item)")
             }
         }
     }

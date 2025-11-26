@@ -29,6 +29,12 @@ class PeopleRepository {
             ))
         }.asCommonFlow()
     }
+
+    fun test() = flow {
+        emit(listOf<String>("Joska", "Pista"))
+        delay(2_000)
+        emit(listOf("Bela", "Kata", "Juci"))
+    }
 }
 
 data class Person(val name: String, val age: Int)
