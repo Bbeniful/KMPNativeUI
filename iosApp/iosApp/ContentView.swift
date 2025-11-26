@@ -3,7 +3,7 @@ import Shared
 
 struct ContentView: View {
     @State private var showContent = false
-    @StateObject var viewModel = MainViewModel(repository: PeopleRepository())
+    @StateObject var viewModel = MainViewModel(repository: PeopleRepository(), valamiRepository: ValamiRepositoryImpl(repo: PeopleRepository()))
     var body: some View {
         VStack {
             List(viewModel.people, id: \.self) { name in
@@ -41,7 +41,7 @@ struct ContentView: View {
         .task {
             await viewModel.startObserving()
             await viewModel.startObserving2()
-            viewModel.testCall()
+            viewModel.testAsd()
         }
     }
 }
@@ -57,10 +57,12 @@ class MainViewModel: ObservableObject {
     @Published var people: [String] = []
     @Published var person: [Person] = []
     private let repository: PeopleRepository
+    private let valamiReository: ValamiRepository
     private var watcher: Closeable?
     
-    init(repository: PeopleRepository) {
+    init(repository: PeopleRepository, valamiRepository: ValamiRepository) {
         self.repository = repository
+        self.valamiReository = valamiRepository
     }
     
     func startObserving() async {
@@ -82,6 +84,16 @@ class MainViewModel: ObservableObject {
             }
         }
     }
+    
+    func testAsd() {
+        Task {
+            for await item in valamiReository.getValami() {
+                print("Item from wrapper: \(item)")
+            }
+        }
+    }
+    
+    
     
     func testCall() {
         Task {
